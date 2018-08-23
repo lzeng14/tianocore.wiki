@@ -1,18 +1,9 @@
 ## Description
 
-This document is designed to aid in the development of UEFI Drivers
-using the EDK II open source project as a development environment. The
-EDK II provides a cross-platform firmware development environment for
-UEFI. UEFI Drivers are described in the Unified Extensible Firmware
-Interface Specification, Version 2.3.1. There are different categories
-of UEFI Drivers, and many variations of each category. This document
-provides basic information for the most common categories of UEFI
-drivers. Many other driver designs are possible.
+This document is provided to help developers prepare UEFI drivers using the [[EDK II]] development environment. UEFI driver standards are described in the Unified Extensible Firmware Interface (UEFI) Specification, at http://uefi.org/specifications. This document provides basic information for the most common categories of UEFI drivers; other driver designs are possible.
 
 ## Versions
 
-Driver Writer’s Guide for UEFI 2.3.1, 03/08/2012, Version 1.0.1
-[UEFI_DWG_V1.0.1_120308(PDF)](https://github.com/tianocore-docs/Docs/raw/master/Driver_Developer/UEFI_Driver_Writer_Guide_V1.0.1_120308.pdf)
-or
-[UEFI_DWG_V1.0.1_120308(ZIP)](https://github.com/tianocore-docs/Docs/raw/master/Driver_Developer/UEFI_DWG_V1.0.1_120308.zip)
-(zip of PDF)
+As of April 2018, the UEFI Driver Writer's Guide is available in gitbook format.
+
+https://edk2-docs.gitbooks.io/edk-ii-uefi-driver-writer-s-guide/

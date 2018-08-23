@@ -100,7 +100,7 @@ Contributor workflow
      ```
      [empty line]
      [empty line]
-     Contributed-under: TianoCore Contribution Agreement 1.0
+     Contributed-under: TianoCore Contribution Agreement 1.1
      Signed-off-by: Your Name <Your Email Address>
      ```
 
@@ -287,6 +287,9 @@ Contributor workflow
        ```
        Cc: Jordan Justen <jordan.l.justen@intel.com>
        Cc: Laszlo Ersek <lersek@redhat.com>
+       Cc: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+       Cc: Anthony Perard <anthony.perard@citrix.com>
+       Cc: Julien Grall <julien.grall@linaro.org>
        ```
 
 19.  <a name="contrib-19" href="#contrib-19">&sect;</a>
@@ -396,6 +399,10 @@ Contributor workflow
        --suppress-cc=sob    \
        *.patch
      ```
+
+     (On Windows, you may have to move the `*.patch` files to a
+     dedicated temporary directory, and specify that directory on the
+     command line, in place of the `*.patch` glob.)
 
      This command might ask you about sending the messages in response
      to another message (identified by `Message-Id`). Just press Enter

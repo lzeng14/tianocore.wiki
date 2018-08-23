@@ -1,7 +1,7 @@
 __NOTOC__
-==Common instructions for Linux==
+=Common EDK II Build Instructions for Linux=
 
-A significant portion of the steps are common on the various UNIX-like platforms.  You should start with the instructions for the operating system that most closely matches your platform, and it will direct you here at the appropriate time.
+These instructions assume you have installed Linux packages required for an [[EDK II]] build environment, including git (example: [https://github.com/tianocore/tianocore.github.io/wiki/Using-EDK-II-with-Native-GCC#Ubuntu_1604_LTS__Ubuntu_1610|Ubuntu 16.04/16.10]). The following instructions are common to the majority of Linux environments.
 
 ===Get the edk2 source tree using Git ===
 
@@ -11,38 +11,21 @@ bash$ cd ~/src
 bash$ git clone https://github.com/tianocore/edk2
 </pre>
 
-====For EDKII project developers:====
-*	Clone the EDK II project repository
-**	git clone https://github.com/tianocore/edk2
-*	Change to the edk2 directory
-*	Build the tools
-**	make -C BaseTools
-*	Run the edksetup.sh script
-**	. edksetup.sh
-When the above steps are done, you can work in the edk2 directory for code development.
+Note: the 'git clone' command above pulls the latest code from edk2. If you want to work from a stable release, specify a release tag when cloning. Example:
 
-====For FatPkg developers:====
-*	Create a workspace directory
-*	Change to the workspace directory
-*	Clone the EDK II project repository
-**	git clone https://github.com/tianocore/edk2
-*	Clone the edk2-FatPkg repository to “FatPkg”
-**	git clone https://github.com/tianocore/edk2-FatPkg FatPkg
-*	Build the tools
-**	make -C edk2/BaseTools
-*	Set environment variables
-**	WORKSPACE – The workspace directory created above
-**	PACKAGES_PATH – Set it to $WORKSPACE/edk2
-Example:
-  export WORKSPACE=/Sample/Path
-  export PACKAGES_PATH=$WORKSPACE/edk2
-*	Run the edksetup.sh script
-**	. edk2/edksetup.sh
-When the above steps are done, the directory structure will look like:
-  Sample
-    └───Path (WORKSPACE)
-       ├───edk2
-       └───FatPkg
+<pre>
+bash$ git clone https://github.com/tianocore/edk2.git vUDK2017
+</pre>
+
+===Compile build tools ===
+
+<pre>
+bash$ cd ~/src/edk2
+bash$ make -C BaseTools
+bash$ . edksetup.sh
+</pre>
+
+When the above steps are done, you can work in the edk2 directory for code development.
 
 ===Build the EDK II BaseTools===
 
@@ -60,11 +43,11 @@ bash$ . edksetup.sh BaseTools
 
 ===Modify Conf Files===
 
-You will need to edit the Conf/tools_def.txt and Conf/target.txt files.  These changes will enable the MdeModulePkg to be built using the GCC 4.4 compiler.
+Running <code>edksetup.sh</code> populates the <code>edk2/Conf</code> directory with default configuration files. You will need to edit the <code>Conf/target.txt</code> file to set the build platform, target architecture, tool chain, and multi-threading options. The example below is based on building the <code>MdeModulePkg</code> using GCC5.
 
 ====Set Build Target Information====
 
-For the Conf/target.txt file, find the following lines:
+For the <code>Conf/target.txt</code> file, find the following lines:
 
 <pre>
 ACTIVE_PLATFORM       = Nt32Pkg/Nt32Pkg.dsc
@@ -75,22 +58,30 @@ And change the corresponding lines to match these:
 
 <pre>
 ACTIVE_PLATFORM       = MdeModulePkg/MdeModulePkg.dsc
-TOOL_CHAIN_TAG        = GCC44
+TOOL_CHAIN_TAG        = GCC5
 </pre>
 
-Note: The 'gcc --version' command can be used to find out your GCC version.  Use the '''GCC45''' toolchain for gcc 4.5.* and the '''GCC46''' toolchain for gcc 4.6.*.
+:Note: The <code>gcc --version</code> command can be used to find out your GCC version.  Use the '''GCC45''' toolchain for gcc 4.5.* and the '''GCC46''' toolchain for gcc 4.6.*.
 
-Optionally, you may consider finding:
+:Note: for GCC5 please install the gcc-5 package. Example for Ubuntu: <code>sudo apt-get install gcc-5</code>
+
+Locate the TARGET_ARCH setting:
 
 <pre>
 TARGET_ARCH           = IA32
 </pre>
 
-...and changing it if your GCC 4.4 installation supports 64-bit builds.  You can change it to either 'X64', or even 'IA32 X64' which will build both architectures.
+Change this reflect the build architecture for the final UEFI binary.
+
+:Example: <code>X64</code>, <code>IA32 X64</code> (which will build both architectures).
+
+Optional: enable multi-threaded build. The default value for <code>MAX_CONCURRENT_THREAD_NUMBER</code> is 1, which disables multi-threaded build. Change this value based on your system's multi-threading capabilities. The formula is '1 + (2 x processor threads)'.
+
+:Example: for an Intel Core i5 (two processor cores w/ hyperthreading), the value is <code>9</code>.
 
 ===Build Hello World!  (and the rest of MdeModulePkg)===
 
-Now you should be able to simply run the build command to compile the MdeModulePkg.
+Now you should be able to simply run the build command to compile <code>MdeModulePkg</code>.
 
 <pre>
 bash$ build
@@ -101,6 +92,6 @@ One result of the build is that you should have the HelloWorld UEFI application:
 bash$ ls Build/MdeModule/DEBUG_*/*/HelloWorld.efi
 </pre>
 
-===Build [http://www.tianocore.org/ovmf/ OVMF]===
+===Build [[OVMF]]===
 
-Once your build environment is set up you might be interested in [[How to build OVMF|building the OVMF platform]] which is included in the main edk2 source tree.  Since [http://www.tianocore.org/ovmf/ OVMF] builds a full system firmware image this may be of interest to UEFI system firmware developers.
+Once your build environment is set up you might be interested in [[How to build OVMF|building the OVMF platform]] which is included in the main [[EDK II]] source tree.  Since [[OVMF]] builds a full system firmware image, this may be of interest to UEFI system firmware developers.

@@ -1,5 +1,6 @@
-= EDK II Build Tools Project=
-This project is for development of the EDK II Build Tools. This is the primary set of tools for processing [http://www.tianocore.org/edk2/ EDK II] content. It contains configuration templates and source files. The tools support a Makefile based EDK II build with no additional packages required--the compiler tool chain, an assembler and optional ACPI assembler are the only additional tools need to build the EDK II project.
+= EDK II Build Tools Project =
+
+This project is for development of the [[EDK II]] Build Tools. This is the primary set of tools for processing [http://www.tianocore.org/edk2/ EDK II] content. It contains configuration templates and source files. The tools support a Makefile based EDK II build with no additional packages required--the compiler tool chain, an assembler and optional ACPI assembler are the only additional tools need to build the EDK II project.
 
 Source code in this project is divided into two types:
 * Tools written in C ([http://www.open-std.org/jtc1/sc22/wg14/ ANSI C]) are primarily for tools that modify binary data structures
@@ -16,6 +17,7 @@ Tested and Released binaries for Microsoft Windows* 32-bit operating system are 
 Download and setup guide: [[BuildTool Setup Guide]]
 
 * Prebuilt Windows tools are available at https://github.com/tianocore/edk2-BaseTools-win32.git 
+** Note: the Prebuilt Windows tools (Win32 binaries)  are only valid for the tip of https://github.com/tianocore/edk2.  It is recommended to build the source tools for other EDK II branches and projects: Please see: [[Windows-systems#compile-tools]]
 * BaseTools content (part of the edk2 project) is available at: https://github.com/tianocore/edk2.git 
 
 
@@ -27,12 +29,15 @@ Documentation [https://github.com/tianocore/edk2/tree/master/BaseTools/UserManua
 View the [[EDK II Tools List]] for a description of each tool.
 
 == Releases == 
+[[UDK2017]]:
+* Changes for UDK2017  [https://github.com/tianocore-docs/Docs/blob/master/UDK/UDK2017/BaseToolsNotes.md BaseTools Notes]
+* Please see [[UDK2017]] wiki page for more information on the latest release of Build Tools<BR>
+
+
 
 UDK2015 :
 * [https://github.com/tianocore/udk/releases/download/UDK2015/BaseTools.Windows.zip BaseTools.Windows.zip]
 * [https://github.com/tianocore/udk/releases/download/UDK2015/BaseTools.Unix.tar  BaseTools.Unix.tar]
-
-Please see [[UDK2015]] wiki page for more information on the latest release of Build Tools<BR>
 
 <hr>
 
@@ -156,10 +161,10 @@ Jan 2, 2012
 == Notes ==
 These tools are under constant development to ensure [[UEFI]]/PI specification conformance and to reduce build times. 
 
-Your Feedback is critical to making EDK II a success. Please submit any enhancements, defects, or requests through the  the <a href="mailto:edk2-devel-bounces@lists.01.org?Subject=BuildTools&body=BuildTools> edk2-devel </a> mailing list
+Your Feedback is critical to making EDK II a success. Please submit any enhancements, defects, or requests through the  the <a href="mailto:edk2-devel@lists.01.org?Subject=BuildTools&body=BuildTools> edk2-devel </a> mailing list
 
 Goto  [[edk2-devel]]  to Join the Mailing list
 
 License information: [http://www.opensource.org/licenses/bsd-license.php BSD]
 
-Project owner(s):  {{sfuser|jcarsey}}, {{sfuser|lhauch}}  See: [https://raw.githubusercontent.com/tianocore/edk2/master/Maintainers.txt Maintainers.txt]
+Project owner(s):    See: [https://raw.githubusercontent.com/tianocore/edk2/master/Maintainers.txt Maintainers.txt]

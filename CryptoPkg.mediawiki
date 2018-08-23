@@ -1,15 +1,8 @@
-<!-- [[Category:EDKII Packages]] -->
+[[UEFI]] details interfaces between the OS and platform firmware. Several security features were introduced (e.g. Authenticated Variable Service, Driver Signing, etc) starting in UEFI Specification version 2.2 (http://www.uefi.org). These security features highly depend on cryptography, which is implemented in EDK II using CryptoPkg.
 
-CryptoPkg description:
+https://github.com/tianocore/edk2/tree/master/CryptoPkg
 
-UEFI (Unified Extensible Firmware Interface) is a specification detailing the 
-interfaces between OS and platform firmware. Several security features were 
-introduced (e.g. Authenticated Variable Service, Driver Signing, etc) from UEFI 
-2.2+ (http://www.uefi.org). These security features highly depends on the 
-cryptography and the CryptoPkg
+https://github.com/tianocore/edk2/raw/master/CryptoPkg/Library/OpensslLib/OpenSSL-HOWTO.txt
 
-===Source Repository===
-{{Edk2SubPkg|CryptoPkg}}
-
-===UDK2010.SR1 Notes===
-[http://sourceforge.net/projects/edk2/files/UDK2010%20Releases/UDK2010.SR1/Notes/CryptoPkg%20Notes.txt/download CryptoPkg Notes.txt]
+For [[EDK II]] branches prior to [[UDK2017]] ...
+There is a dependency on a specific OpenSSL version for your workspace. Please refer to <pre><YourWorkSpace>/CryptoPkg/Library/OpensslLib/Patch-HOWTO.txt </pre> for information on how to download and apply patches required to compile CryptoPkg.

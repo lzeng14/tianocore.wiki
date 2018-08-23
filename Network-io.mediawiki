@@ -7,9 +7,11 @@
 |dev=http://sourceforge.net/projects/network-io/develop}}
 == Welcome to the Network IO Project. ==
 '''Introduction to the Network-IO Project'''
+
+Please see [[NetworkPkg Getting Started Guide]] for EDK II updates
 {|border="0" align="right"
 |-
-|[[Image:Networklayer.jpg]]<br>
+|<img src="https://github.com/tianocore/tianocore.github.io/blob/master/images/Networklayer.jpg" ><br>
 |-align="center"
 |'''Figure 1. UEFI Network layering'''
 |}
@@ -28,16 +30,24 @@ The UEFI network stack getting started guide contains detailed instructions to s
 
 Download the [http://sourceforge.net/projects/network-io/files/Documents/EFINetworkStackGettingStarted.pdf/download UEFI Network Stack Getting Started Guide(pdf)] for guidance on building and using the library to enable UEFI network stack under NT32 Platform Emulator
 
-Download the [https://sourceforge.net/projects/network-io/files/Releases/Development%20Snapshots/NeworkIo-Dev-Snapshot-20090420.zip/download developer snapshot] or official release of the Network-IO project.
+Download the [https://github.com/tianocore/edk2-NetNt32Io snapshot] or official release of the Network-IO project.
+=== Other Common Links and Downloads===
 
-'''Other Common Links and Downloads'''
-
-*Directory of [https://sourceforge.net/projects/network-io/files/Releases/Development%20Snapshots Network-IO Source Code Snapshots (Development Versions)]
+*Directory of [https://github.com/tianocore/edk2-NetNt32Io Network-IO Source Code Snapshots (Development Versions)]
 *Directory of Network-IO Source Code Snapshots (Official Releases) 
 *Link to the TianoCore Community Project 
 *Link to the [http://www.uefi.org/ UEFI2.0 Specification]  
 *Download [http://www.winpcap.org/ WinPcap® library]
 *Archives of the "Dev" Mailing List 
+
+''' Intel Gig Undi'''<br>
+Intel® Ethernet Connections Boot Utility, Preboot Images, and UEFI Drivers  - [https://downloadcenter.intel.com/download/19186/Intel-Ethernet-Connections-Boot-Utility-Preboot-Images-and-EFI-Drivers Download] Latest Versions of the UEFI Gig Undi Bin and Source:
+* Download preboot.exe and expand to disk
+* Goto APPS\EFI\OPENSRC for undi source. Copy paste InteUndiPkg to edk2 source directory and build
+```
+   Build -p IntelGigUndiPkg.dsc
+```
+* Undi binaries are in EFIx64
 
 '''Project Points of Contact'''
 

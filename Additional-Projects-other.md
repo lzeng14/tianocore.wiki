@@ -1,6 +1,6 @@
 # [[EDK|efidevkit]]
 
-Note: this is the older development environment; Pre-[EDK II](http://www.tianocore.org/edk2/). See the [[Differences between EDK and EDK II|Differences_between_EDK_and_EDK_II]]
+Note: this is the older development environment; Pre-[EDK II](http://www.tianocore.org/edk2/). See the [[Differences between EDK and EDK II]]
 * [[EFI Shell|EDK Releases]] the open-source component of Intel's implementation of the EFI Specification
 * [[edk-fat-driver]] a project for the FAT32 File System Driver
 * [[network-io]] SNP NT32 Network I/O
@@ -17,8 +17,7 @@ Please Note: this is the older EFI shell; Pre-[[ShellPkg]]
 
 * [PI SCT](http://sourceforge.net/projects/pi-sct/files/) Platform Initializiation Self-certification test projtect (Separate SF Project pi-sct) 
 * [[framework-sct]] EFI device driver loader, application launcher, OS booter
-* [[edkcontrib]]  Contributions to the EDK for expanded functionality
-* [[Tianocore|Tianocore the site]] web site.
+* [[edkcontrib]]  Contributions to EDK for expanded functionality
 * [[efi-sct]]  UEFI SCT has been moved to the UEFI Forum at http://www.uefi.org members page.
 
 # Older, unmaintained projects
